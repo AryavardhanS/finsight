@@ -1,0 +1,950 @@
+{
+  "request": {
+    "tickers": [
+      "META"
+    ],
+    "year": 2024,
+    "as_of": "2025-02-07",
+    "objective": "earnings",
+    "question": "",
+    "revenue_change": -10,
+    "expense_change": 5,
+    "marginal_tax": 25,
+    "capex_change": 0,
+    "depreciation_pct": 60,
+    "working_capital_pct": 10
+  },
+  "mode": "llama.cpp:qwen2.5-0.5b-q4_0.gguf",
+  "runtime": "langgraph",
+  "run_id": "1bb630a2-8fbc-4e3d-9bd8-c00d433e5e29",
+  "status": "verified",
+  "results": [
+    {
+      "ticker": "META",
+      "year": 2024,
+      "claims": [
+        {
+          "label": "net_income",
+          "unit": "USDm",
+          "value": "62360.00",
+          "formula": {
+            "fact": "F-d5063350cfe6bd"
+          },
+          "evidence": [
+            "F-d5063350cfe6bd"
+          ]
+        },
+        {
+          "label": "operating_cash_flow",
+          "unit": "USDm",
+          "value": "91328.00",
+          "formula": {
+            "fact": "F-ac21829bc974a4"
+          },
+          "evidence": [
+            "F-ac21829bc974a4"
+          ]
+        },
+        {
+          "label": "net_income_growth",
+          "unit": "%",
+          "value": "59.50",
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "fact": "F-d5063350cfe6bd"
+                      },
+                      {
+                        "fact": "F-a93b5f502cb722"
+                      }
+                    ]
+                  },
+                  {
+                    "fact": "F-a93b5f502cb722"
+                  }
+                ]
+              },
+              {
+                "assumption": "100"
+              }
+            ]
+          },
+          "evidence": [
+            "F-a93b5f502cb722",
+            "F-d5063350cfe6bd"
+          ]
+        },
+        {
+          "label": "ocf_growth",
+          "unit": "%",
+          "value": "28.43",
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "fact": "F-ac21829bc974a4"
+                      },
+                      {
+                        "fact": "F-3a9f9edca31020"
+                      }
+                    ]
+                  },
+                  {
+                    "fact": "F-3a9f9edca31020"
+                  }
+                ]
+              },
+              {
+                "assumption": "100"
+              }
+            ]
+          },
+          "evidence": [
+            "F-3a9f9edca31020",
+            "F-ac21829bc974a4"
+          ]
+        },
+        {
+          "label": "cash_conversion",
+          "unit": "x",
+          "value": "1.46",
+          "formula": {
+            "op": "div",
+            "args": [
+              {
+                "fact": "F-ac21829bc974a4"
+              },
+              {
+                "fact": "F-d5063350cfe6bd"
+              }
+            ]
+          },
+          "evidence": [
+            "F-ac21829bc974a4",
+            "F-d5063350cfe6bd"
+          ]
+        },
+        {
+          "label": "accrual_gap",
+          "unit": "USDm",
+          "value": "-28968.00",
+          "formula": {
+            "op": "sub",
+            "args": [
+              {
+                "fact": "F-d5063350cfe6bd"
+              },
+              {
+                "fact": "F-ac21829bc974a4"
+              }
+            ]
+          },
+          "evidence": [
+            "F-ac21829bc974a4",
+            "F-d5063350cfe6bd"
+          ]
+        },
+        {
+          "label": "fcf",
+          "unit": "USDm",
+          "value": "54072.00",
+          "formula": {
+            "op": "sub",
+            "args": [
+              {
+                "fact": "F-ac21829bc974a4"
+              },
+              {
+                "fact": "F-598f13e4faf810"
+              }
+            ]
+          },
+          "evidence": [
+            "F-598f13e4faf810",
+            "F-ac21829bc974a4"
+          ]
+        },
+        {
+          "label": "capex_growth",
+          "unit": "%",
+          "value": "37.76",
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "fact": "F-598f13e4faf810"
+                      },
+                      {
+                        "fact": "F-24b4b8c922d426"
+                      }
+                    ]
+                  },
+                  {
+                    "fact": "F-24b4b8c922d426"
+                  }
+                ]
+              },
+              {
+                "assumption": "100"
+              }
+            ]
+          },
+          "evidence": [
+            "F-24b4b8c922d426",
+            "F-598f13e4faf810"
+          ]
+        },
+        {
+          "label": "receivables_growth",
+          "unit": "%",
+          "value": "5.10",
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "fact": "F-6e9b5052009f8a"
+                      },
+                      {
+                        "fact": "F-be523d9b32a684"
+                      }
+                    ]
+                  },
+                  {
+                    "fact": "F-be523d9b32a684"
+                  }
+                ]
+              },
+              {
+                "assumption": "100"
+              }
+            ]
+          },
+          "evidence": [
+            "F-6e9b5052009f8a",
+            "F-be523d9b32a684"
+          ]
+        },
+        {
+          "label": "revenue_growth",
+          "unit": "%",
+          "value": "21.94",
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "fact": "F-8a5c1478348488"
+                      },
+                      {
+                        "fact": "F-90b7a5b1ccb355"
+                      }
+                    ]
+                  },
+                  {
+                    "fact": "F-90b7a5b1ccb355"
+                  }
+                ]
+              },
+              {
+                "assumption": "100"
+              }
+            ]
+          },
+          "evidence": [
+            "F-8a5c1478348488",
+            "F-90b7a5b1ccb355"
+          ]
+        }
+      ],
+      "gaps": [],
+      "flags": [
+        "Earnings growth outpaced operating cash flow growth by over 10 percentage points; investigate timing and non-cash effects.",
+        "Gross cash capital expenditure increased by over 25%; investigate capital investment and cash-flow definitions."
+      ],
+      "topics": [
+        "capital spending",
+        "operating cash flow",
+        "operating expenses"
+      ],
+      "caveat": "Rules are screening heuristics, not evidence of misconduct. FCF uses gross cash PP&E purchases, excludes lease principal; differs from company-specific measures.",
+      "tool": "earnings"
+    },
+    {
+      "ticker": "META",
+      "year": 2024,
+      "notes": [
+        {
+          "ticker": "META",
+          "filed": "2025-01-30",
+          "topic": "operating expenses and segments",
+          "section": "MD&A \u2014 Income from Operations by Segment",
+          "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+          "summary": "Management linked Family of Apps operating income growth to advertising revenue, offset partly by infrastructure and staff costs; Reality Labs operating losses increased amid higher compensation and infrastructure costs.",
+          "fiscal_year": 2024,
+          "id": "N-6852b4fcd81837"
+        },
+        {
+          "ticker": "META",
+          "filed": "2025-01-30",
+          "topic": "capital spending and cash flow definition",
+          "section": "MD&A \u2014 Free Cash Flow",
+          "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+          "summary": "The company deducts finance-lease principal as well as property and equipment purchases in its own free-cash-flow measure. FinSight instead uses a consistently defined gross-cash-capex measure.",
+          "fiscal_year": 2024,
+          "id": "N-00fe52e61d8a69"
+        }
+      ],
+      "caveat": "Management's explanations are contextual, not independently established causal conclusions.",
+      "tool": "notes"
+    },
+    {
+      "ticker": "META",
+      "year": 2024,
+      "claims": [
+        {
+          "label": "revenue",
+          "unit": "USDm",
+          "value": "164501.00",
+          "formula": {
+            "fact": "F-8a5c1478348488"
+          },
+          "evidence": [
+            "F-8a5c1478348488"
+          ]
+        },
+        {
+          "label": "operating_income",
+          "unit": "USDm",
+          "value": "69380.00",
+          "formula": {
+            "fact": "F-cfe06ac6c55e1f"
+          },
+          "evidence": [
+            "F-cfe06ac6c55e1f"
+          ]
+        },
+        {
+          "label": "net_income",
+          "unit": "USDm",
+          "value": "62360.00",
+          "formula": {
+            "fact": "F-d5063350cfe6bd"
+          },
+          "evidence": [
+            "F-d5063350cfe6bd"
+          ]
+        },
+        {
+          "label": "operating_cash_flow",
+          "unit": "USDm",
+          "value": "91328.00",
+          "formula": {
+            "fact": "F-ac21829bc974a4"
+          },
+          "evidence": [
+            "F-ac21829bc974a4"
+          ]
+        },
+        {
+          "label": "capex",
+          "unit": "USDm",
+          "value": "37256.00",
+          "formula": {
+            "fact": "F-598f13e4faf810"
+          },
+          "evidence": [
+            "F-598f13e4faf810"
+          ]
+        },
+        {
+          "label": "fcf",
+          "unit": "USDm",
+          "value": "54072.00",
+          "formula": {
+            "op": "sub",
+            "args": [
+              {
+                "fact": "F-ac21829bc974a4"
+              },
+              {
+                "fact": "F-598f13e4faf810"
+              }
+            ]
+          },
+          "evidence": [
+            "F-598f13e4faf810",
+            "F-ac21829bc974a4"
+          ]
+        },
+        {
+          "label": "operating_margin",
+          "unit": "%",
+          "value": "42.18",
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "fact": "F-cfe06ac6c55e1f"
+                  },
+                  {
+                    "fact": "F-8a5c1478348488"
+                  }
+                ]
+              },
+              {
+                "assumption": "100"
+              }
+            ]
+          },
+          "evidence": [
+            "F-8a5c1478348488",
+            "F-cfe06ac6c55e1f"
+          ]
+        },
+        {
+          "label": "net_margin",
+          "unit": "%",
+          "value": "37.91",
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "fact": "F-d5063350cfe6bd"
+                  },
+                  {
+                    "fact": "F-8a5c1478348488"
+                  }
+                ]
+              },
+              {
+                "assumption": "100"
+              }
+            ]
+          },
+          "evidence": [
+            "F-8a5c1478348488",
+            "F-d5063350cfe6bd"
+          ]
+        },
+        {
+          "label": "current_ratio",
+          "unit": "x",
+          "value": "2.98",
+          "formula": {
+            "op": "div",
+            "args": [
+              {
+                "fact": "F-ab4b3f46062f8e"
+              },
+              {
+                "fact": "F-6f6d79e820c65b"
+              }
+            ]
+          },
+          "evidence": [
+            "F-6f6d79e820c65b",
+            "F-ab4b3f46062f8e"
+          ]
+        },
+        {
+          "label": "liabilities_to_assets",
+          "unit": "%",
+          "value": "33.84",
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "fact": "F-32e17dd57b0291"
+                  },
+                  {
+                    "fact": "F-d295f25304925e"
+                  }
+                ]
+              },
+              {
+                "assumption": "100"
+              }
+            ]
+          },
+          "evidence": [
+            "F-32e17dd57b0291",
+            "F-d295f25304925e"
+          ]
+        },
+        {
+          "label": "revenue_growth",
+          "unit": "%",
+          "value": "21.94",
+          "formula": {
+            "op": "mul",
+            "args": [
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "op": "sub",
+                    "args": [
+                      {
+                        "fact": "F-8a5c1478348488"
+                      },
+                      {
+                        "fact": "F-90b7a5b1ccb355"
+                      }
+                    ]
+                  },
+                  {
+                    "fact": "F-90b7a5b1ccb355"
+                  }
+                ]
+              },
+              {
+                "assumption": "100"
+              }
+            ]
+          },
+          "evidence": [
+            "F-8a5c1478348488",
+            "F-90b7a5b1ccb355"
+          ]
+        }
+      ],
+      "gaps": [],
+      "tool": "profile"
+    },
+    {
+      "ticker": "META",
+      "year": 2024,
+      "claims": [
+        {
+          "label": "income_residual",
+          "unit": "USDm",
+          "value": "0.00",
+          "formula": {
+            "op": "sub",
+            "args": [
+              {
+                "fact": "F-8a5c1478348488"
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "fact": "F-84e7e1235a2e11"
+                  },
+                  {
+                    "fact": "F-cfe06ac6c55e1f"
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            "F-84e7e1235a2e11",
+            "F-8a5c1478348488",
+            "F-cfe06ac6c55e1f"
+          ]
+        },
+        {
+          "label": "balance_residual",
+          "unit": "USDm",
+          "value": "0.00",
+          "formula": {
+            "op": "sub",
+            "args": [
+              {
+                "fact": "F-d295f25304925e"
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "fact": "F-32e17dd57b0291"
+                  },
+                  {
+                    "fact": "F-064ffb190344d1"
+                  }
+                ]
+              }
+            ]
+          },
+          "evidence": [
+            "F-064ffb190344d1",
+            "F-32e17dd57b0291",
+            "F-d295f25304925e"
+          ]
+        },
+        {
+          "label": "fcf",
+          "unit": "USDm",
+          "value": "54072.00",
+          "formula": {
+            "op": "sub",
+            "args": [
+              {
+                "fact": "F-ac21829bc974a4"
+              },
+              {
+                "fact": "F-598f13e4faf810"
+              }
+            ]
+          },
+          "evidence": [
+            "F-598f13e4faf810",
+            "F-ac21829bc974a4"
+          ]
+        }
+      ],
+      "gaps": [],
+      "checks": {
+        "income_residual": true,
+        "balance_residual": true
+      },
+      "caveat": "Balance and income identity checks use independently reported totals; FCF is derived, not a full cash-flow reconciliation.",
+      "tool": "reconcile"
+    }
+  ],
+  "evidence": {
+    "F-d5063350cfe6bd": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "net_income",
+      "year": 2024,
+      "value": "62360",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated statements of income/operations",
+      "note": "",
+      "id": "F-d5063350cfe6bd"
+    },
+    "F-ac21829bc974a4": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "operating_cash_flow",
+      "year": 2024,
+      "value": "91328",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated statements of cash flows",
+      "note": "",
+      "id": "F-ac21829bc974a4"
+    },
+    "F-a93b5f502cb722": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "net_income",
+      "year": 2023,
+      "value": "39098",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated statements of income/operations",
+      "note": "",
+      "id": "F-a93b5f502cb722"
+    },
+    "F-3a9f9edca31020": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "operating_cash_flow",
+      "year": 2023,
+      "value": "71113",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated statements of cash flows",
+      "note": "",
+      "id": "F-3a9f9edca31020"
+    },
+    "F-598f13e4faf810": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "capex",
+      "year": 2024,
+      "value": "37256",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated statements of cash flows",
+      "note": "Gross cash purchases of property and equipment, positive outflow; excludes lease principal and sale proceeds",
+      "id": "F-598f13e4faf810"
+    },
+    "F-24b4b8c922d426": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "capex",
+      "year": 2023,
+      "value": "27045",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated statements of cash flows",
+      "note": "Gross cash purchases of property and equipment, positive outflow; excludes lease principal and sale proceeds",
+      "id": "F-24b4b8c922d426"
+    },
+    "F-6e9b5052009f8a": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "receivables",
+      "year": 2024,
+      "value": "16994",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated balance sheets",
+      "note": "",
+      "id": "F-6e9b5052009f8a"
+    },
+    "F-be523d9b32a684": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "receivables",
+      "year": 2023,
+      "value": "16169",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated balance sheets",
+      "note": "",
+      "id": "F-be523d9b32a684"
+    },
+    "F-8a5c1478348488": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "revenue",
+      "year": 2024,
+      "value": "164501",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated statements of income/operations",
+      "note": "",
+      "id": "F-8a5c1478348488"
+    },
+    "F-90b7a5b1ccb355": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "revenue",
+      "year": 2023,
+      "value": "134902",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated statements of income/operations",
+      "note": "",
+      "id": "F-90b7a5b1ccb355"
+    },
+    "N-6852b4fcd81837": {
+      "ticker": "META",
+      "filed": "2025-01-30",
+      "topic": "operating expenses and segments",
+      "section": "MD&A \u2014 Income from Operations by Segment",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "summary": "Management linked Family of Apps operating income growth to advertising revenue, offset partly by infrastructure and staff costs; Reality Labs operating losses increased amid higher compensation and infrastructure costs.",
+      "fiscal_year": 2024,
+      "id": "N-6852b4fcd81837"
+    },
+    "N-00fe52e61d8a69": {
+      "ticker": "META",
+      "filed": "2025-01-30",
+      "topic": "capital spending and cash flow definition",
+      "section": "MD&A \u2014 Free Cash Flow",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "summary": "The company deducts finance-lease principal as well as property and equipment purchases in its own free-cash-flow measure. FinSight instead uses a consistently defined gross-cash-capex measure.",
+      "fiscal_year": 2024,
+      "id": "N-00fe52e61d8a69"
+    },
+    "F-cfe06ac6c55e1f": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "operating_income",
+      "year": 2024,
+      "value": "69380",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated statements of income/operations",
+      "note": "",
+      "id": "F-cfe06ac6c55e1f"
+    },
+    "F-6f6d79e820c65b": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "current_liabilities",
+      "year": 2024,
+      "value": "33596",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated balance sheets",
+      "note": "",
+      "id": "F-6f6d79e820c65b"
+    },
+    "F-ab4b3f46062f8e": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "current_assets",
+      "year": 2024,
+      "value": "100045",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated balance sheets",
+      "note": "",
+      "id": "F-ab4b3f46062f8e"
+    },
+    "F-32e17dd57b0291": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "liabilities",
+      "year": 2024,
+      "value": "93417",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated balance sheets",
+      "note": "",
+      "id": "F-32e17dd57b0291"
+    },
+    "F-d295f25304925e": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "assets",
+      "year": 2024,
+      "value": "276054",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated balance sheets",
+      "note": "",
+      "id": "F-d295f25304925e"
+    },
+    "F-84e7e1235a2e11": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "operating_expenses",
+      "year": 2024,
+      "value": "95121",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated statements of income/operations",
+      "note": "",
+      "id": "F-84e7e1235a2e11"
+    },
+    "F-064ffb190344d1": {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "metric": "equity",
+      "year": 2024,
+      "value": "182637",
+      "unit": "USDm",
+      "filed": "2025-01-30",
+      "accession": "0001326801-25-000017",
+      "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+      "section": "Consolidated balance sheets",
+      "note": "",
+      "id": "F-064ffb190344d1"
+    }
+  },
+  "trace": [
+    {
+      "step": 1,
+      "action": "earnings:META",
+      "status": "completed",
+      "remaining": [
+        "notes:META"
+      ],
+      "duration_ms": 1.403
+    },
+    {
+      "step": 2,
+      "action": "notes:META",
+      "status": "completed",
+      "remaining": [],
+      "duration_ms": 0.11
+    },
+    {
+      "step": 3,
+      "action": "profile:META",
+      "status": "completed",
+      "remaining": [],
+      "duration_ms": 3.48
+    },
+    {
+      "step": 4,
+      "action": "reconcile:META",
+      "status": "completed",
+      "remaining": [],
+      "duration_ms": 5.806
+    }
+  ],
+  "verification": {
+    "passed": true,
+    "verified_claims": 24,
+    "failures": []
+  },
+  "warnings": [],
+  "observability": {
+    "planner_calls": 5,
+    "planner_failures": 0,
+    "tool_calls": 4,
+    "duration_ms": 303911.838
+  },
+  "disclaimer": "Historical analytical research only; not a buy/sell recommendation. Check original filings and coverage."
+}

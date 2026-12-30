@@ -1,0 +1,91 @@
+{
+  "dataset": "FinQA public test",
+  "dataset_total": 1147,
+  "sample_count": 1,
+  "seed": 42,
+  "top_k": 8,
+  "model": "llama.cpp:qwen2.5-0.5b-q4_0.gguf",
+  "metric": "Local execution-answer match (5 decimals / yes-no); not official symbolic program accuracy",
+  "results": {
+    "direct": {
+      "count": 1,
+      "correct": 0,
+      "accuracy_pct": 0.0,
+      "abstained_or_error": 1,
+      "mean_latency_ms": 51857.5
+    },
+    "rag": {
+      "count": 1,
+      "correct": 0,
+      "accuracy_pct": 0.0,
+      "abstained_or_error": 0,
+      "mean_latency_ms": 29029.9
+    },
+    "agent": {
+      "count": 1,
+      "correct": 0,
+      "accuracy_pct": 0.0,
+      "abstained_or_error": 1,
+      "mean_latency_ms": 35817.8
+    }
+  },
+  "runtime_seconds": 116.71,
+  "cases": [
+    {
+      "id": "AON/2007/page_171.pdf-2",
+      "mode": "direct",
+      "prediction": null,
+      "program": null,
+      "retrieved_ids": [],
+      "attempts": 1,
+      "gold": 166.0,
+      "correct": false,
+      "error": "Unterminated string starting at: line 1 column 12 (char 11)",
+      "latency_ms": 51857.5
+    },
+    {
+      "id": "AON/2007/page_171.pdf-2",
+      "mode": "rag",
+      "prediction": "}144.0",
+      "program": null,
+      "retrieved_ids": [
+        "table_3",
+        "table_2",
+        "pre_0",
+        "table_1",
+        "table_4",
+        "table_5",
+        "post_0"
+      ],
+      "attempts": 1,
+      "gold": 166.0,
+      "correct": false,
+      "error": null,
+      "latency_ms": 29029.9
+    },
+    {
+      "id": "AON/2007/page_171.pdf-2",
+      "mode": "agent",
+      "prediction": null,
+      "program": null,
+      "retrieved_ids": [
+        "table_3",
+        "table_2",
+        "pre_0",
+        "table_1",
+        "table_4",
+        "table_5",
+        "post_0"
+      ],
+      "attempts": 2,
+      "gold": 166.0,
+      "correct": false,
+      "error": "Unterminated string starting at: line 1 column 13 (char 12)",
+      "latency_ms": 35817.8
+    }
+  ],
+  "eligible_short_context_examples": 9,
+  "smoke_max_context": 800,
+  "scope": "Nonrepresentative short-context infrastructure smoke test",
+  "dataset_sha256": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc"
+}

@@ -1,0 +1,13 @@
+{
+  "dataset_total": 1147,
+  "correct": 1146,
+  "failures": [
+    {
+      "id": "AMT/2012/page_118.pdf-2",
+      "correct": false,
+      "error": null
+    }
+  ],
+  "note": "Reference-program execution audit only; not model performance.",
+  "dataset_sha256": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc"
+}

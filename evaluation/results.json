@@ -1,0 +1,205 @@
+{
+  "mode": "deterministic_offline",
+  "benchmark": "curated SEC historical regression; not FinQA",
+  "passed": 28,
+  "total": 28,
+  "runtime_seconds": 0.121,
+  "cases": [
+    {
+      "ticker": "GOOGL",
+      "year": 2024,
+      "metric": "revenue",
+      "expected": "350018.00",
+      "actual": "350018.00",
+      "passed": true
+    },
+    {
+      "ticker": "META",
+      "year": 2024,
+      "metric": "revenue",
+      "expected": "164501.00",
+      "actual": "164501.00",
+      "passed": true
+    },
+    {
+      "ticker": "AMZN",
+      "year": 2024,
+      "metric": "revenue",
+      "expected": "637959.00",
+      "actual": "637959.00",
+      "passed": true
+    },
+    {
+      "ticker": "GOOGL",
+      "year": 2024,
+      "metric": "fcf",
+      "expected": "72764.00",
+      "actual": "72764.00",
+      "passed": true
+    },
+    {
+      "ticker": "META",
+      "year": 2024,
+      "metric": "fcf",
+      "expected": "54072.00",
+      "actual": "54072.00",
+      "passed": true
+    },
+    {
+      "ticker": "AMZN",
+      "year": 2024,
+      "metric": "fcf",
+      "expected": "32878.00",
+      "actual": "32878.00",
+      "passed": true
+    },
+    {
+      "ticker": "GOOGL",
+      "year": 2024,
+      "metric": "operating_margin",
+      "expected": "32.11",
+      "actual": "32.11",
+      "passed": true
+    },
+    {
+      "ticker": "META",
+      "year": 2024,
+      "metric": "operating_margin",
+      "expected": "42.18",
+      "actual": "42.18",
+      "passed": true
+    },
+    {
+      "ticker": "AMZN",
+      "year": 2024,
+      "metric": "operating_margin",
+      "expected": "10.75",
+      "actual": "10.75",
+      "passed": true
+    },
+    {
+      "ticker": "GOOGL",
+      "year": 2024,
+      "metric": "revenue_growth",
+      "expected": "13.87",
+      "actual": "13.87",
+      "passed": true
+    },
+    {
+      "ticker": "META",
+      "year": 2024,
+      "metric": "revenue_growth",
+      "expected": "21.94",
+      "actual": "21.94",
+      "passed": true
+    },
+    {
+      "ticker": "AMZN",
+      "year": 2024,
+      "metric": "revenue_growth",
+      "expected": "10.99",
+      "actual": "10.99",
+      "passed": true
+    },
+    {
+      "ticker": "GOOGL",
+      "year": 2024,
+      "metric": "current_ratio",
+      "expected": "1.84",
+      "actual": "1.84",
+      "passed": true
+    },
+    {
+      "ticker": "META",
+      "year": 2024,
+      "metric": "current_ratio",
+      "expected": "2.98",
+      "actual": "2.98",
+      "passed": true
+    },
+    {
+      "ticker": "AMZN",
+      "year": 2024,
+      "metric": "current_ratio",
+      "expected": "1.06",
+      "actual": "1.06",
+      "passed": true
+    },
+    {
+      "ticker": "GOOGL",
+      "year": 2024,
+      "metric": "balance_residual",
+      "expected": "0.00",
+      "actual": "0.00",
+      "passed": true
+    },
+    {
+      "ticker": "META",
+      "year": 2024,
+      "metric": "balance_residual",
+      "expected": "0.00",
+      "actual": "0.00",
+      "passed": true
+    },
+    {
+      "ticker": "AMZN",
+      "year": 2024,
+      "metric": "balance_residual",
+      "expected": "0.00",
+      "actual": "0.00",
+      "passed": true
+    },
+    {
+      "ticker": "GOOGL",
+      "year": 2023,
+      "metric": "income_residual",
+      "expected": "0.00",
+      "actual": "0.00",
+      "passed": true
+    },
+    {
+      "ticker": "META",
+      "year": 2023,
+      "metric": "income_residual",
+      "expected": "0.00",
+      "actual": "0.00",
+      "passed": true
+    },
+    {
+      "ticker": "AMZN",
+      "year": 2023,
+      "metric": "income_residual",
+      "expected": "0.00",
+      "actual": "0.00",
+      "passed": true
+    },
+    {
+      "case": "AMZN look-ahead abstention",
+      "passed": true
+    },
+    {
+      "case": "AMZN adaptive disclosure follow-up",
+      "passed": true
+    },
+    {
+      "case": "META look-ahead abstention",
+      "passed": true
+    },
+    {
+      "case": "META adaptive disclosure follow-up",
+      "passed": true
+    },
+    {
+      "case": "GOOGL look-ahead abstention",
+      "passed": true
+    },
+    {
+      "case": "GOOGL adaptive disclosure follow-up",
+      "passed": true
+    },
+    {
+      "case": "Historical revisions comparison",
+      "passed": true
+    }
+  ]
+}

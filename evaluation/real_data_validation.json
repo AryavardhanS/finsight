@@ -1,0 +1,98 @@
+{
+  "expanded_facts": 992,
+  "tickers": [
+    "AMZN",
+    "GOOGL",
+    "META",
+    "NFLX",
+    "TSLA"
+  ],
+  "linked_models": [
+    {
+      "ticker": "AMZN",
+      "status": "verified",
+      "checks": {
+        "opening_balance_residual": true,
+        "projected_balance_residual": true,
+        "projected_cash_rollforward_residual": true
+      },
+      "verified_claims": 18,
+      "gaps": []
+    },
+    {
+      "ticker": "GOOGL",
+      "status": "verified",
+      "checks": {
+        "opening_balance_residual": true,
+        "projected_balance_residual": true,
+        "projected_cash_rollforward_residual": true
+      },
+      "verified_claims": 18,
+      "gaps": []
+    },
+    {
+      "ticker": "META",
+      "status": "verified",
+      "checks": {
+        "opening_balance_residual": true,
+        "projected_balance_residual": true,
+        "projected_cash_rollforward_residual": true
+      },
+      "verified_claims": 18,
+      "gaps": []
+    },
+    {
+      "ticker": "NFLX",
+      "status": "verified",
+      "checks": {
+        "opening_balance_residual": true,
+        "projected_balance_residual": true,
+        "projected_cash_rollforward_residual": true
+      },
+      "verified_claims": 18,
+      "gaps": []
+    },
+    {
+      "ticker": "TSLA",
+      "status": "verified",
+      "checks": {
+        "opening_balance_residual": true,
+        "projected_balance_residual": true,
+        "projected_cash_rollforward_residual": true
+      },
+      "verified_claims": 19,
+      "gaps": []
+    }
+  ],
+  "retrieval": {
+    "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+    "filing_sha256": "3602a4a45880efb8d95c7e6cc0de0268978f9b250ced9e97f3abaf61d6bcd082",
+    "chunks": 409,
+    "sections": [
+      "Item 1A",
+      "Item 1B",
+      "Item 1C",
+      "Item 7",
+      "Item 7A",
+      "Item 8",
+      "Unclassified"
+    ],
+    "retrieved_ids": [
+      "D-114f6d18ca47c46a",
+      "D-32da8a09808ba2b2",
+      "D-4075dbb547a04951",
+      "D-1ea9eb2d77ab3a53",
+      "D-6dd392293ac77dec"
+    ],
+    "retrieved_sections": [
+      "Item 7",
+      "Item 1A",
+      "Item 1A",
+      "Item 7",
+      "Item 1A"
+    ],
+    "verified_claims": 11,
+    "verification_passed": true,
+    "method": "BM25 + character ngram vectors; no semantic embedding model used"
+  }
+}
