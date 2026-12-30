@@ -1,0 +1,47 @@
+[
+  {
+    "ticker": "GOOGL",
+    "filed": "2025-02-05",
+    "topic": "capital spending",
+    "section": "MD&A \u2014 Cash Used in Investing Activities / Capital Expenditures",
+    "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204425000014/goog-20241231.htm",
+    "summary": "Management attributed increased purchases of property and equipment primarily to technical infrastructure investment.",
+    "fiscal_year": 2024
+  },
+  {
+    "ticker": "GOOGL",
+    "filed": "2024-01-31",
+    "topic": "operating cash flow",
+    "section": "MD&A \u2014 Cash Provided by Operating Activities",
+    "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204424000022/goog-20231231.htm",
+    "summary": "Management attributed higher 2023 operating cash inflows to customer receipts, partly offset by higher spending on operating costs.",
+    "fiscal_year": 2023
+  },
+  {
+    "ticker": "META",
+    "filed": "2025-01-30",
+    "topic": "operating expenses and segments",
+    "section": "MD&A \u2014 Income from Operations by Segment",
+    "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+    "summary": "Management linked Family of Apps operating income growth to advertising revenue, offset partly by infrastructure and staff costs; Reality Labs operating losses increased amid higher compensation and infrastructure costs.",
+    "fiscal_year": 2024
+  },
+  {
+    "ticker": "META",
+    "filed": "2025-01-30",
+    "topic": "capital spending and cash flow definition",
+    "section": "MD&A \u2014 Free Cash Flow",
+    "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000017/meta-20241231.htm",
+    "summary": "The company deducts finance-lease principal as well as property and equipment purchases in its own free-cash-flow measure. FinSight instead uses a consistently defined gross-cash-capex measure.",
+    "fiscal_year": 2024
+  },
+  {
+    "ticker": "AMZN",
+    "filed": "2025-02-07",
+    "topic": "capital spending and cash flow definition",
+    "section": "MD&A \u2014 Free Cash Flow",
+    "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231.htm",
+    "summary": "The company's reported free cash flow uses purchases of property and equipment net of sales proceeds and incentives; other versions also adjust for financing leases. FinSight subtracts gross cash purchases for consistent calculations.",
+    "fiscal_year": 2024
+  }
+]

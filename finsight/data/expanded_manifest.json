@@ -1,0 +1,51 @@
+{
+  "year_range": [
+    2019,
+    2025
+  ],
+  "max_filed": "2026-12-30",
+  "sources": [
+    {
+      "ticker": "GOOGL",
+      "cik": "1652044",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+      "sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6",
+      "facts": 208,
+      "rejected_conflicting_groups_all_years": 0
+    },
+    {
+      "ticker": "AMZN",
+      "cik": "1018724",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+      "sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+      "facts": 182,
+      "rejected_conflicting_groups_all_years": 0
+    },
+    {
+      "ticker": "META",
+      "cik": "1326801",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+      "sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7",
+      "facts": 213,
+      "rejected_conflicting_groups_all_years": 0
+    },
+    {
+      "ticker": "TSLA",
+      "cik": "1318605",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001318605.json",
+      "sha256": "c951e0ae2402dd8cf8f39319928adccc4196b997941fe40b0d4d6b8060802db1",
+      "facts": 207,
+      "rejected_conflicting_groups_all_years": 0
+    },
+    {
+      "ticker": "NFLX",
+      "cik": "1065280",
+      "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001065280.json",
+      "sha256": "fd31bc147b36495f6912e063188aea71434077236f4e995268620b47fda99e61",
+      "facts": 177,
+      "rejected_conflicting_groups_all_years": 0
+    }
+  ],
+  "supplemental_curated_facts": 5,
+  "total_facts": 992
+}
