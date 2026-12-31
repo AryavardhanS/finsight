@@ -1,0 +1,52 @@
+{
+  "signature": {
+    "dataset_sha256": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc",
+    "model": "llama.cpp:qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf",
+    "limit": 3,
+    "seed": 42,
+    "top_k": 5,
+    "context_chars": 1800,
+    "shard_index": 0,
+    "shard_count": 1,
+    "modes": [
+      "direct",
+      "rag",
+      "agent"
+    ],
+    "smoke_max_context": 0
+  },
+  "completed_method_runs": 2,
+  "sample_count": 3,
+  "cases": [
+    {
+      "id": "ABC/2005/page_49.pdf-4",
+      "mode": "direct",
+      "prediction": "log(630/700)",
+      "program": null,
+      "retrieved_ids": [],
+      "attempts": 1,
+      "gold": 0.9,
+      "correct": false,
+      "error": null,
+      "latency_ms": 270764.0
+    },
+    {
+      "id": "ABC/2005/page_49.pdf-4",
+      "mode": "rag",
+      "prediction": "log(630/700)",
+      "program": null,
+      "retrieved_ids": [
+        "pre_5",
+        "table_7",
+        "pre_4",
+        "pre_8",
+        "table_4"
+      ],
+      "attempts": 1,
+      "gold": 0.9,
+      "correct": false,
+      "error": null,
+      "latency_ms": 36603.1
+    }
+  ]
+}

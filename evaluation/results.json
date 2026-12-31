@@ -3,7 +3,7 @@
   "benchmark": "curated SEC historical regression; not FinQA",
   "passed": 28,
   "total": 28,
-  "runtime_seconds": 0.121,
+  "runtime_seconds": 0.061,
   "cases": [
     {
       "ticker": "GOOGL",

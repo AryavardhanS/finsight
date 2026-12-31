@@ -1,0 +1,198 @@
+{
+  "dataset": "FinQA public test",
+  "dataset_total": 1147,
+  "sample_count": 3,
+  "seed": 42,
+  "top_k": 5,
+  "context_chars": 2600,
+  "shard_index": 0,
+  "shard_count": 1,
+  "model": "llama.cpp:qwen2.5-0.5b-q4_0.gguf",
+  "metric": "Local execution-answer match (5 decimals / yes-no); not official symbolic program accuracy",
+  "results": {
+    "direct": {
+      "count": 3,
+      "correct": 0,
+      "accuracy_pct": 0.0,
+      "abstained_or_error": 1,
+      "mean_latency_ms": 30480.6
+    },
+    "rag": {
+      "count": 3,
+      "correct": 0,
+      "accuracy_pct": 0.0,
+      "abstained_or_error": 0,
+      "mean_latency_ms": 9210.5
+    },
+    "agent": {
+      "count": 3,
+      "correct": 0,
+      "accuracy_pct": 0.0,
+      "abstained_or_error": 3,
+      "mean_latency_ms": 24848.3
+    }
+  },
+  "runtime_seconds": 193.65,
+  "cases": [
+    {
+      "id": "ABC/2005/page_49.pdf-4",
+      "mode": "direct",
+      "prediction": null,
+      "program": null,
+      "retrieved_ids": [],
+      "attempts": 1,
+      "gold": 0.9,
+      "correct": false,
+      "error": "Invalid control character at: line 1 column 28 (char 27)",
+      "latency_ms": 58066.9
+    },
+    {
+      "id": "ABC/2005/page_49.pdf-4",
+      "mode": "rag",
+      "prediction": "0.630",
+      "program": null,
+      "retrieved_ids": [
+        "pre_5",
+        "table_7",
+        "pre_4",
+        "pre_8",
+        "table_4"
+      ],
+      "attempts": 1,
+      "gold": 0.9,
+      "correct": false,
+      "error": null,
+      "latency_ms": 21030.3
+    },
+    {
+      "id": "ABC/2005/page_49.pdf-4",
+      "mode": "agent",
+      "prediction": null,
+      "program": null,
+      "retrieved_ids": [
+        "pre_5",
+        "table_7",
+        "pre_4",
+        "pre_8",
+        "table_4",
+        "table_1",
+        "pre_2",
+        "post_8",
+        "pre_7",
+        "pre_1"
+      ],
+      "attempts": 2,
+      "gold": 0.9,
+      "correct": false,
+      "error": "Malformed or excessive program",
+      "latency_ms": 25075.3
+    },
+    {
+      "id": "ETFC/2011/page_144.pdf-2",
+      "mode": "direct",
+      "prediction": ":1.14",
+      "program": null,
+      "retrieved_ids": [],
+      "attempts": 1,
+      "gold": 4.6,
+      "correct": false,
+      "error": null,
+      "latency_ms": 7778.7
+    },
+    {
+      "id": "ETFC/2011/page_144.pdf-2",
+      "mode": "rag",
+      "prediction": ">{ ",
+      "program": null,
+      "retrieved_ids": [
+        "post_0",
+        "post_1",
+        "post_2",
+        "pre_4",
+        "pre_6"
+      ],
+      "attempts": 1,
+      "gold": 4.6,
+      "correct": false,
+      "error": null,
+      "latency_ms": 3442.6
+    },
+    {
+      "id": "ETFC/2011/page_144.pdf-2",
+      "mode": "agent",
+      "prediction": null,
+      "program": null,
+      "retrieved_ids": [
+        "post_0",
+        "post_1",
+        "post_2",
+        "pre_4",
+        "pre_6",
+        "pre_14",
+        "pre_11",
+        "pre_1",
+        "pre_10",
+        "pre_3"
+      ],
+      "attempts": 2,
+      "gold": 4.6,
+      "correct": false,
+      "error": "Unterminated string starting at: line 1 column 13 (char 12)",
+      "latency_ms": 39990.7
+    },
+    {
+      "id": "DISH/2010/page_117.pdf-1",
+      "mode": "direct",
+      "prediction": "}82.94%",
+      "program": null,
+      "retrieved_ids": [],
+      "attempts": 1,
+      "gold": 0.50195,
+      "correct": false,
+      "error": null,
+      "latency_ms": 25596.2
+    },
+    {
+      "id": "DISH/2010/page_117.pdf-1",
+      "mode": "rag",
+      "prediction": "}14.7%{",
+      "program": null,
+      "retrieved_ids": [
+        "table_6",
+        "table_10",
+        "table_7",
+        "table_8",
+        "pre_0"
+      ],
+      "attempts": 1,
+      "gold": 0.50195,
+      "correct": false,
+      "error": null,
+      "latency_ms": 3158.5
+    },
+    {
+      "id": "DISH/2010/page_117.pdf-1",
+      "mode": "agent",
+      "prediction": null,
+      "program": null,
+      "retrieved_ids": [
+        "table_6",
+        "table_10",
+        "table_7",
+        "table_8",
+        "pre_0",
+        "table_12",
+        "post_8",
+        "post_0",
+        "post_5",
+        "post_3"
+      ],
+      "attempts": 2,
+      "gold": 0.50195,
+      "correct": false,
+      "error": "Malformed or excessive program",
+      "latency_ms": 9479.0
+    }
+  ],
+  "dataset_sha256": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc"
+}
