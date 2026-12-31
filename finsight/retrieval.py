@@ -37,7 +37,7 @@ class HybridRetriever:
         self.df=Counter(t for c in self.counts for t in c)
         self.avgdl=sum(sum(c.values()) for c in self.counts)/max(1,len(self.docs)) or 1
         self.vectors=embed([d.text for d in self.docs]) if embed and self.docs else [grams(d.text) for d in self.docs]
-    def search(self,query,k=6):
+    def search(self,query,k=6,method="hybrid"):
         if not self.docs: return []
         q=Counter(tokens(query)); n=len(self.docs); bm=[]
         for c in self.counts:
@@ -48,8 +48,9 @@ class HybridRetriever:
             bm.append(score)
         v=self.embed([query])[0] if self.embed else grams(query)
         vec=[cosine(v,x) for x in self.vectors]
+        if method not in ("bm25","vector","hybrid"):raise ValueError("Unknown retrieval method")
         combined=Counter()
-        for scores in (bm,vec):
+        for scores in ((bm,) if method=="bm25" else (vec,) if method=="vector" else (bm,vec)):
             ranks=sorted(range(n),key=lambda i:(-scores[i],self.docs[i].id))
             for rank,i in enumerate(ranks,1):
                 if scores[i]>0: combined[i]+=1/(60+rank)
@@ -66,3 +67,35 @@ def finqa_documents(example):
         docs.append(Document(f'table_{i}',f'{label} | {values}',{'kind':'row','row':i}))
     for i,cell in enumerate(example.get('post_text',[])): docs.append(Document(f'post_{i}',str(cell),{'kind':'text'}))
     return docs
+
+class MiniLMEmbeddings:
+    """Local all-MiniLM-L6-v2 ONNX encoder, mean pooling and L2 normalization.
+
+    The tokenizer and ONNX model are downloaded separately from the original
+    model repo; no API key or external inference endpoint is needed.
+    """
+    def __init__(self,model_dir,threads=2,batch_size=32):
+        from pathlib import Path
+        import onnxruntime as ort
+        from tokenizers import Tokenizer
+        import numpy as np
+        self.np=np;self.batch_size=batch_size
+        directory=Path(model_dir)
+        self.tokenizer=Tokenizer.from_file(str(directory/'tokenizer.json'))
+        self.tokenizer.enable_truncation(max_length=256)
+        self.tokenizer.enable_padding()
+        opts=ort.SessionOptions();opts.intra_op_num_threads=threads;opts.inter_op_num_threads=1
+        self.session=ort.InferenceSession(str(directory/'model.onnx'),sess_options=opts,providers=['CPUExecutionProvider'])
+        self.names={i.name for i in self.session.get_inputs()}
+    def __call__(self,texts):
+        np=self.np;out=[]
+        for i in range(0,len(texts),self.batch_size):
+            enc=self.tokenizer.encode_batch(list(texts[i:i+self.batch_size]))
+            vals={'input_ids':np.asarray([x.ids for x in enc],dtype=np.int64),'attention_mask':np.asarray([x.attention_mask for x in enc],dtype=np.int64),
+                  'token_type_ids':np.asarray([x.type_ids for x in enc],dtype=np.int64)}
+            hidden=self.session.run(None,{k:v for k,v in vals.items() if k in self.names})[0]
+            mask=vals['attention_mask'][...,None]
+            mean=(hidden*mask).sum(1)/np.maximum(mask.sum(1),1)
+            mean/=np.maximum(np.linalg.norm(mean,axis=1,keepdims=True),1e-12)
+            out.extend(mean.tolist())
+        return out

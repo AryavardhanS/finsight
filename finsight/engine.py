@@ -194,6 +194,11 @@ def verify_report(results,store,cutoff):
                 if (a.public()!=ch['previous'] or b.public()!=ch['later'] or a.filed>b.filed or b.filed>cutoff
                     or (a.ticker,a.metric,a.year)!=(b.ticker,b.metric,b.year) or str(b.value-a.value)!=ch['difference']):
                     raise ValueError('Invalid revision evidence')
+                if r.get('tool')=='audit':
+                    pct=abs(b.value-a.value)/abs(a.value)*100 if a.value else None
+                    expected=str(pct.quantize(Decimal('0.01'))) if pct is not None else None
+                    classification='same_date_conflict' if a.filed==b.filed else 'cross_filing_revision_candidate'
+                    if ch.get('absolute_change_pct')!=expected or ch.get('classification')!=classification:raise ValueError('Invalid filing audit classification')
                 count+=1
             except (ValueError,KeyError,TypeError) as e: failures.append(str(e))
     return {"passed":not failures,"verified_claims":count,"failures":failures}

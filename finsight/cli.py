@@ -4,7 +4,7 @@ from .agent import Agent,Request,OllamaPlanner,OBJECTIVES
 from .store import Store,DATA
 from .llm import ToolPlanner,LlamaCppClient
 from .corpus import Corpus,load_chunks
-from .retrieval import OllamaEmbeddings
+from .retrieval import OllamaEmbeddings,MiniLMEmbeddings
 
 def markdown(report):
     q=report['request']
@@ -39,17 +39,17 @@ def main():
     p.add_argument('--year',type=int,default=2024); p.add_argument('--as-of',default='2025-02-07')
     p.add_argument('--question',default=''); p.add_argument('--facts',default=str(DATA/'facts.csv'))
     p.add_argument('--ollama',action='store_true'); p.add_argument('--model',default='qwen2.5:7b'); p.add_argument('--gguf'); p.add_argument('--runtime',choices=['python','langgraph'],default='python')
-    p.add_argument('--expanded',action='store_true'); p.add_argument('--corpus'); p.add_argument('--semantic',action='store_true')
+    p.add_argument('--market',action='store_true');p.add_argument('--expanded',action='store_true'); p.add_argument('--corpus'); p.add_argument('--semantic',action='store_true')
     p.add_argument('--revenue-change',type=float,default=-10); p.add_argument('--expense-change',type=float,default=5); p.add_argument('--tax',type=float,default=25)
     p.add_argument('--capex-change',type=float,default=0); p.add_argument('--depreciation-pct',type=float,default=60);p.add_argument('--working-capital-pct',type=float,default=10)
-    p.add_argument('--json',action='store_true'); p.add_argument('--output')
+    p.add_argument('--minilm');p.add_argument('--forecast-years',type=int,default=5);p.add_argument('--forecast-growth',type=float,default=8);p.add_argument('--forecast-expenses',type=float,default=6);p.add_argument('--forecast-capex',type=float,default=5);p.add_argument('--wacc',type=float,default=10);p.add_argument('--terminal-growth',type=float,default=3);p.add_argument('--json',action='store_true'); p.add_argument('--output')
     a=p.parse_args()
     if a.ollama and a.gguf:p.error('Choose Ollama or GGUF, not both')
-    store=Store(DATA/'expanded_facts.csv' if a.expanded else a.facts)
-    corpus=Corpus(load_chunks(a.corpus),OllamaEmbeddings() if a.semantic else None)
+    store=Store(DATA/'market_facts.csv' if a.market else DATA/'expanded_facts.csv' if a.expanded else a.facts)
+    corpus=Corpus(load_chunks(a.corpus),MiniLMEmbeddings(a.minilm) if a.minilm else OllamaEmbeddings() if a.semantic else None)
     planner=OllamaPlanner(a.model) if a.ollama else ToolPlanner(LlamaCppClient(a.gguf)) if a.gguf else None
     agent=Agent(store,planner,corpus)
-    try: r=agent.run(Request(tuple(a.tickers),a.year,a.as_of,a.objective,a.question,a.revenue_change,a.expense_change,a.tax,a.capex_change,a.depreciation_pct,a.working_capital_pct),runtime=a.runtime)
+    try: r=agent.run(Request(tuple(a.tickers),a.year,a.as_of,a.objective,a.question,a.revenue_change,a.expense_change,a.tax,a.capex_change,a.depreciation_pct,a.working_capital_pct,a.forecast_years,a.forecast_growth,a.forecast_expenses,a.forecast_capex,a.wacc,a.terminal_growth),runtime=a.runtime)
     except ValueError as e: p.error(str(e))
     result=json.dumps(r,indent=2) if a.json else markdown(r)
     if a.output: Path(a.output).write_text(result,encoding='utf-8')

@@ -7,7 +7,7 @@ from .store import MissingEvidence, Store
 from .corpus import Corpus
 from .llm import OllamaClient,ToolPlanner
 
-OBJECTIVES=("overview","earnings","compare","revisions","reconcile","scenario","model","research")
+OBJECTIVES=("overview","earnings","compare","revisions","reconcile","scenario","model","research","forecast","dcf","audit")
 @dataclass(frozen=True)
 class Request:
     tickers: tuple[str,...]
@@ -21,6 +21,12 @@ class Request:
     capex_change:float=0
     depreciation_pct:float=60
     working_capital_pct:float=10
+    forecast_years:int=5
+    forecast_growth:float=8
+    forecast_expenses:float=6
+    forecast_capex:float=5
+    wacc:float=10
+    terminal_growth:float=3
     def validate(self,store):
         date.fromisoformat(self.as_of)
         if self.objective not in OBJECTIVES: raise ValueError("Unknown objective")
@@ -29,6 +35,7 @@ class Request:
         if not 2000<=self.year<=2100: raise ValueError("Invalid fiscal year")
         if self.objective=="compare" and len(self.tickers)<2: raise ValueError("Choose at least two companies for comparison")
         if not (-100<=self.revenue_change<=100 and -100<=self.expense_change<=100 and 0<=self.marginal_tax<=100 and -100<=self.capex_change<=100 and 0<=self.depreciation_pct<=200 and 0<=self.working_capital_pct<=100): raise ValueError("Scenario assumptions out of range")
+        if not (1<=self.forecast_years<=5 and -100<self.forecast_growth<=100 and -100<self.forecast_expenses<=100 and -100<self.forecast_capex<=100 and 0<self.wacc<=100 and -20<=self.terminal_growth<self.wacc):raise ValueError("Forecast assumptions out of range")
         if len(self.question)>2000: raise ValueError("Question too long")
 
 class OllamaPlanner(ToolPlanner):
@@ -40,7 +47,7 @@ class Agent:
         self.store=store or Store();self.planner=planner;self.corpus=corpus or Corpus()
     def start(self,request):
         request.validate(self.store)
-        primary={"overview":"profile","compare":"profile","earnings":"earnings","revisions":"revisions","reconcile":"reconcile","scenario":"scenario","model":"model","research":"profile"}[request.objective]
+        primary={"overview":"profile","compare":"profile","earnings":"earnings","revisions":"revisions","reconcile":"reconcile","scenario":"scenario","model":"model","research":"profile","forecast":"forecast","dcf":"dcf","audit":"audit"}[request.objective]
         queue=[f"{primary}:{t}" for t in request.tickers]
         if request.objective=='research':
             queue += [f"disclosures:{t}" for t in request.tickers]
@@ -75,7 +82,10 @@ class Agent:
         chosen=s['chosen'];queue=[x for x in s['queue'] if x!=chosen];seen=s['seen']+[chosen]
         tool,ticker=chosen.split(":",1)
         try:
-            if tool=="notes":
+            if tool in ("forecast","dcf","audit"):
+                from .analytics import forecast,filing_audit
+                result=filing_audit(engine,ticker,request.year) if tool=="audit" else forecast(engine,ticker,request.year,request.forecast_years,request.forecast_growth,request.forecast_expenses,request.marginal_tax,request.forecast_capex,request.depreciation_pct,request.working_capital_pct,request.wacc,request.terminal_growth,tool=="dcf")
+            elif tool=="notes":
                 related=[r for r in s['results'] if r.get("ticker")==ticker and r.get("tool")=="earnings"]
                 topics=related[-1].get("topics",[]) if related else []
                 result={"ticker":ticker,"year":request.year,"notes":self.store.lookup_notes(ticker,request.as_of,topics,request.year),"caveat":"Management's explanations are contextual, not independently established causal conclusions."}
@@ -113,7 +123,7 @@ class Agent:
                     verification['passed']=False;verification['failures'].append("Unknown, mismatched or future filing passage")
                 else:ledger[d['id']]=d
         if not verification['passed']:warnings.append("Verification failed. Research results withheld.")
-        partial=any(r.get('gaps') or (r.get('tool')=='revisions' and not r.get('comparable_metrics')) for r in results)
+        partial=any(r.get('gaps') or (r.get('tool') in ('revisions','audit') and not r.get('comparable_metrics')) for r in results)
         return {"request":asdict(request),"mode":s['mode'],"runtime":runtime,"run_id":str(uuid.uuid4()),
                 "status":("incomplete" if not verification['passed'] or s['queue'] else "verified_partial" if partial else "verified"),
                 "results":results if verification['passed'] else [],"evidence":ledger if verification['passed'] else {},
