@@ -1,0 +1,608 @@
+{
+  "year_range": [
+    2019,
+    2025
+  ],
+  "max_filed": "2026-12-30",
+  "company_count": 52,
+  "total_facts": 7450,
+  "sources": [
+    {
+      "ticker": "ABBV",
+      "company": "AbbVie Inc.",
+      "cik": 1551152,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001551152.json",
+      "sha256": "6ec0b9f0faeeb8ec745ed192956acb87604fe695b36755173727c0c789411ff6",
+      "facts": 195,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "ABNB",
+      "company": "Airbnb, Inc.",
+      "cik": 1559720,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001559720.json",
+      "sha256": "84c3ff1f4d1c2a59b9ec83e7712f507ba202df8dab48dabd673a7856a5795b28",
+      "facts": 151,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "AIG",
+      "company": "American International Group, Inc.",
+      "cik": 5272,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000005272.json",
+      "sha256": "4fbf21830f4f9cee54491ce97d823e332c1de00043e3911b40fe611106c66c66",
+      "facts": 102,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "ALL",
+      "company": "ALLSTATE CORP",
+      "cik": 899051,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000899051.json",
+      "sha256": "d2efb1e34a68874b389397dbce0bd97a26c6ff7435d5432adc38018d23d24352",
+      "facts": 117,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "AMZN",
+      "company": "AMAZON.COM, INC.",
+      "cik": 1018724,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+      "sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+      "facts": 182,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "AXP",
+      "company": "AMERICAN EXPRESS CO",
+      "cik": 4962,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000004962.json",
+      "sha256": "e0f88341930d943f34039276fcd1ff8650219870001b035dc6e107e7f74d87a9",
+      "facts": 125,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "BAC",
+      "company": "BANK OF AMERICA CORP /DE/",
+      "cik": 70858,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000070858.json",
+      "sha256": "f4131e8eea26b77dc338c4f7c8c26d1f4225f237a8a9d8357f316d5439a18e0a",
+      "facts": 103,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "BLK",
+      "company": "BlackRock, Inc.",
+      "cik": 2012383,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002012383.json",
+      "sha256": "433252efcac82512f7ddea1f332d5ad9f8946a6cca98c85c2db11fc6c3caff94",
+      "facts": 52,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "C",
+      "company": "Citigroup Inc",
+      "cik": 831001,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000831001.json",
+      "sha256": "f793a9efbdf13b2772a15c47acbc17790016a587bfd5d4afd44320332a6680d8",
+      "facts": 119,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "CB",
+      "company": "CHUBB LIMITED",
+      "cik": 896159,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000896159.json",
+      "sha256": "2afcfb59864f71e3a8df4439cb3d06b4f8a19f7460a446b95d69da797e349dc3",
+      "facts": 107,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "CI",
+      "company": "The Cigna Group",
+      "cik": 1739940,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001739940.json",
+      "sha256": "2e6c78570c378432a9447c8fd21829962747fd7df221af96a5c30f06a99ecc82",
+      "facts": 167,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "COP",
+      "company": "ConocoPhillips",
+      "cik": 1163165,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001163165.json",
+      "sha256": "ff9fe5718463fb92148c7a1c1d8d55118337258af6533d896723d4935729b4c2",
+      "facts": 145,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "CVX",
+      "company": "Chevron Corp",
+      "cik": 93410,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000093410.json",
+      "sha256": "43eaec6a9fa044700a81b6c2283acf92d0e29e710c1c33150429ef5e68e70336",
+      "facts": 158,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "EOG",
+      "company": "EOG RESOURCES, INC.",
+      "cik": 821189,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000821189.json",
+      "sha256": "fa2e9b2550a36481305e3a627fcc9e4540a9387f8c8e8249ba6e5b0c499d5786",
+      "facts": 181,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "GD",
+      "company": "GENERAL DYNAMICS CORPORATION",
+      "cik": 40533,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000040533.json",
+      "sha256": "83cb3ecff7ec6855f24d2198a1ae9e4e4963bf61c4d6af223a88db413eb15afa",
+      "facts": 200,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "GOOGL",
+      "company": "Alphabet Inc.",
+      "cik": 1652044,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
+      "sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6",
+      "facts": 208,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "GS",
+      "company": "The Goldman Sachs Group, Inc.",
+      "cik": 886982,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000886982.json",
+      "sha256": "06c36a1907790e4830425420b5f441d06e409c43ce2c3c4afe21adbbcef3e4f5",
+      "facts": 112,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "IBM",
+      "company": "INTERNATIONAL BUSINESS MACHINES CORP",
+      "cik": 51143,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000051143.json",
+      "sha256": "8f580c3d1b6b9b0ed42ce362faba8484c1892d49c511db4e10974665ea134d7b",
+      "facts": 174,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "INTC",
+      "company": "Intel Corporation",
+      "cik": 50863,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000050863.json",
+      "sha256": "9c568557a91cfbc234c999183d6434f8bbf7b8ebf2f29577f28d761a9becb59d",
+      "facts": 12,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "JPM",
+      "company": "JPMORGAN CHASE & CO",
+      "cik": 19617,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000019617.json",
+      "sha256": "9e30d34a8f44edfbeebf8807b22d74e87572002b2464ab81a84cd17e91c4376e",
+      "facts": 103,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "KHC",
+      "company": "Kraft Heinz Co",
+      "cik": 1637459,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001637459.json",
+      "sha256": "0f08734d95cc07e9bd0c1869a2307448ed8c0bdd1a74f53e6e4267607231b4de",
+      "facts": 16,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "KMB",
+      "company": "KIMBERLY-CLARK CORPORATION",
+      "cik": 55785,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000055785.json",
+      "sha256": "1017f427c12ec6bab41cfa7a0ca09c7b47af1410aae13397a649b394109f2686",
+      "facts": 163,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "KO",
+      "company": "COCA COLA CO",
+      "cik": 21344,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000021344.json",
+      "sha256": "87a4173fcd3d662d18d19e0e885095aa5e3812b74c54d1ee55808ff1540a8081",
+      "facts": 173,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "LIN",
+      "company": "Linde plc",
+      "cik": 1707925,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001707925.json",
+      "sha256": "faeccf860ecf8f18af89c7f059191b0aa900d00645f1a0168b8511b1cbbe1b9f",
+      "facts": 184,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "MET",
+      "company": "MetLife, Inc.",
+      "cik": 1099219,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001099219.json",
+      "sha256": "14cba5f6f625024d02253e998dc548d1cd196fbc9547553bf9c8f9a0554852e0",
+      "facts": 121,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "META",
+      "company": "Meta Platforms, Inc.",
+      "cik": 1326801,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
+      "sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7",
+      "facts": 213,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "MPC",
+      "company": "Marathon Petroleum Corporation",
+      "cik": 1510295,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001510295.json",
+      "sha256": "b70c0bdd5687638ae19151d8d52cf18ffac7f4c9af124e7e48e0ba1ae6779027",
+      "facts": 208,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "MS",
+      "company": "MORGAN STANLEY",
+      "cik": 895421,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000895421.json",
+      "sha256": "cfd4b9b208a11926006ebbb6bb8ec9a7b6e04a6f50308ab5586a3eebb4801d33",
+      "facts": 92,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "NFLX",
+      "company": "Netflix, Inc.",
+      "cik": 1065280,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001065280.json",
+      "sha256": "fd31bc147b36495f6912e063188aea71434077236f4e995268620b47fda99e61",
+      "facts": 177,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "NOW",
+      "company": "SERVICENOW, INC.",
+      "cik": 1373715,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001373715.json",
+      "sha256": "427e2a9a58b944b34e0c7bb9560fdb7183de326e4fa9d880b5957e3025a0687e",
+      "facts": 195,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "OXY",
+      "company": "OCCIDENTAL PETROLEUM CORPORATION",
+      "cik": 797468,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000797468.json",
+      "sha256": "e619e346707090702d29bef82bec25e59a97905bdd05fa29d0381cf01471e32d",
+      "facts": 178,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "PARA",
+      "company": "Parabolic Technologies, Inc.",
+      "cik": 1826011,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001826011.json",
+      "sha256": "ac01ef8da4f463d9e668d663d33ba6ce36bd2d6645b95254d01587a175de8087",
+      "facts": 126,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "PEP",
+      "company": "PEPSICO INC",
+      "cik": 77476,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000077476.json",
+      "sha256": "a764921d09591614e55f734fd3e5f3532319c68fab9d691c61c17fc03b8a396b",
+      "facts": 13,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "PGR",
+      "company": "PROGRESSIVE CORP/OH/",
+      "cik": 80661,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000080661.json",
+      "sha256": "26495558eb833e768e3b0b2d280b15bd7452acfb8fa027ea5c20e93cf7257a18",
+      "facts": 116,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "PNC",
+      "company": "PNC Financial Services Group, Inc.",
+      "cik": 713676,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000713676.json",
+      "sha256": "738b9dfc707d87b6e7effa7165c8137a6a575a76fa003ec9f4d87eab2a140343",
+      "facts": 84,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "PRU",
+      "company": "PRUDENTIAL FINANCIAL INC",
+      "cik": 1137774,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001137774.json",
+      "sha256": "615cc4423c8e91ded6597ad1c52c215cfcf30ef5861237bc2522e08afff932fb",
+      "facts": 126,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "PSX",
+      "company": "Phillips 66",
+      "cik": 1534701,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001534701.json",
+      "sha256": "02eb06ab4e8ee39f1e46400ead103eeee7f158ca19a0ae956e749430498c97a8",
+      "facts": 158,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "PYPL",
+      "company": "PayPal Holdings, Inc.",
+      "cik": 1633917,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001633917.json",
+      "sha256": "629b6b2b1214630c1da3bff44fb1edf7187d3f61c97ece88d10982fecf3843e1",
+      "facts": 195,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "SCHW",
+      "company": "SCHWAB CHARLES CORP",
+      "cik": 316709,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000316709.json",
+      "sha256": "55ba2c693da17a4f00ec4050154f31146ea0a3983902b444aae844cd41df7923",
+      "facts": 140,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "SHOP",
+      "company": "Shopify Inc.",
+      "cik": 1594805,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001594805.json",
+      "sha256": "1202314de96b87f617c7ea86379c9def933e4753dcd174c3248dfd5cee0b966d",
+      "facts": 54,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "SLB",
+      "company": "SLB LIMITED/NV",
+      "cik": 87347,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000087347.json",
+      "sha256": "d5b4b3ed52883c18109b18edb7c44e71cd2e963b7fd6b8e1a6ccdd09e8a306f6",
+      "facts": 163,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "T",
+      "company": "AT&T INC.",
+      "cik": 732717,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000732717.json",
+      "sha256": "438d1c67733ab15339da5b9b964e209f8a496c484c62246af68d726c0b78285f",
+      "facts": 177,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "TMUS",
+      "company": "T-MOBILE US, INC.",
+      "cik": 1283699,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001283699.json",
+      "sha256": "37c19bd2a568588477360bbc93987a1e5e1f50a132c6e52c556c4003a0d60bc4",
+      "facts": 195,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "TRV",
+      "company": "Travelers Companies,\u00a0Inc.",
+      "cik": 86312,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000086312.json",
+      "sha256": "590033535bac24bbe16b0f90a3e3fb051e6c8d800643ee9cb654acb6a4a69b61",
+      "facts": 98,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "TSLA",
+      "company": "Tesla, Inc.",
+      "cik": 1318605,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001318605.json",
+      "sha256": "c951e0ae2402dd8cf8f39319928adccc4196b997941fe40b0d4d6b8060802db1",
+      "facts": 207,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "TXN",
+      "company": "TEXAS INSTRUMENTS INC",
+      "cik": 97476,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097476.json",
+      "sha256": "5ac0e3044f2368fe3dcce665440317bda9ce766feb27fd382e563593192ee80d",
+      "facts": 181,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "UBER",
+      "company": "Uber Technologies, Inc",
+      "cik": 1543151,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001543151.json",
+      "sha256": "3326ae628b12beb6f58b286f3f6c15bca809be047bec724f7eee5017577eb263",
+      "facts": 213,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "UNH",
+      "company": "UnitedHealth Group Incorporated",
+      "cik": 731766,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000731766.json",
+      "sha256": "d75b31039d2282ac4c9725f96571a0acab3742ca8a34c034f625adaabdebe63b",
+      "facts": 214,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "USB",
+      "company": "US BANCORP \\DE\\",
+      "cik": 36104,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000036104.json",
+      "sha256": "9935f7b9ec285ccd840dde4dbf9f462014b3b9d0fb83f08c3cb957efdf7b8ee2",
+      "facts": 92,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "VZ",
+      "company": "Verizon Communications Inc.",
+      "cik": 732712,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000732712.json",
+      "sha256": "2c96d7090f7f3461177ad2d2dc84806d057380b1efe87a3129e1de9a845b6422",
+      "facts": 165,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "WFC",
+      "company": "WELLS        FARGO & COMPANY/MN",
+      "cik": 72971,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000072971.json",
+      "sha256": "fe05518c742f615331a0dbfc3a9ff66d9dbcf7e826982f2d9b7a493c68dd9d87",
+      "facts": 82,
+      "rejected_conflicts_all_years": 0
+    },
+    {
+      "ticker": "XYZ",
+      "company": "Block, Inc.",
+      "cik": 1512673,
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001512673.json",
+      "sha256": "a37b3729cbea8e5201a10f8d72dfbd2d969e3478c037498f9cc1f1046f3eafa0",
+      "facts": 213,
+      "rejected_conflicts_all_years": 0
+    }
+  ],
+  "excluded_cached_issuers": [
+    {
+      "ticker": "AAPL",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "ADBE",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "ADI",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "AVGO",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "COST",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "CRM",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "CSCO",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "DIS",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "EL",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "FOX",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "HD",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "INTU",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "KLAC",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "LOW",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "LRCX",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "MSFT",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "MU",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "NKE",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "NVDA",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "ORCL",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "PG",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "QCOM",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "SPOT",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "WMT",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    },
+    {
+      "ticker": "XOM",
+      "reason": "insufficient supported calendar-year facts",
+      "facts": 0
+    }
+  ],
+  "supplemental_curated_facts": 5,
+  "csv_sha256": "1f79279065067c27fd20a9dd86fa6ac4635ddf1271ba2a8b9084a0b808076a6c"
+}
