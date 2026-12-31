@@ -1,0 +1,40 @@
+name: FinQA full or sharded benchmark (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      shard_index:
+        description: "Zero-based shard index"
+        type: number
+        default: 0
+      shard_count:
+        description: "Number of disjoint shards"
+        type: number
+        default: 20
+      limit:
+        description: "0 uses the complete public test set; otherwise fixed-seed sample"
+        type: number
+        default: 0
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    # Owner must configure a runner with local Ollama and sufficient RAM/VRAM.
+    runs-on: [self-hosted, finsight-benchmark]
+    timeout-minutes: 350
+    env:
+      SHARD_INDEX: ${{ inputs.shard_index }}
+      SHARD_COUNT: ${{ inputs.shard_count }}
+      SAMPLE_LIMIT: ${{ inputs.limit }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install -e .
+      - run: ollama pull qwen2.5:7b
+      - run: |
+          python -m evaluation.finqa --download --model qwen2.5:7b \
+            --shard-index "$SHARD_INDEX" --shard-count "$SHARD_COUNT" \
+            --limit "$SAMPLE_LIMIT" --output "reports/finqa-shard-$SHARD_INDEX.json" --resume
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: finqa-shard-${{ inputs.shard_index }}
+          path: reports/finqa-shard-*.json
