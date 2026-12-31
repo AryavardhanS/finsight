@@ -7,3 +7,10 @@ dist/
 .env
 *.db
 reports/
+datasets/
+*.gguf
+*.onnx
+*.db-*
+*.tmp
+
+evaluation/*_partial.json

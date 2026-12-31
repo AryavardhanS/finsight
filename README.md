@@ -2,14 +2,17 @@
 
 Open-source, local-first research over SEC filings. FinSight uses a **LangGraph** supervisor (or dependency-free Python equivalent), optional local LLM planning, hybrid retrieval, a deterministic calculation engine and an independent arithmetic/provenance verifier.
 
-## Results (v0.2)
+## Results (v0.3)
 
-- **992 dated financial fact records, five real companies**: Alphabet, Amazon, Meta, Tesla, Netflix. 987 normalized Company Facts observations plus five missing observations supplemented from the cited filing snapshot. FY2019–2025 scope. [Source manifest](finsight/data/expanded_manifest.json).
-- **39/39 software tests; 28/28 curated regression cases**. [Regression result](evaluation/results.json).
-- **Live local Qwen2.5-0.5B-Instruct Q4_0 + LangGraph**: five model planner calls, four executed tools, zero fallbacks, 24 verified numerical claims. [Run record](evaluation/live_agent_smoke.json). Functional smoke test, not a model-accuracy score.
-- All five FY2024 linked aggregate three-statement scenarios passed opening/closing balance and cash roll-forward checks. Real Meta FY2024 10-K parsed into 409 local source-linked chunks; retrieval verification passed. [Real data validation](evaluation/real_data_validation.json).
-- **FinQA** official public test downloaded (1,147 records). 1,146/1,147 annotated reference programs reproduced expected answers (one exact-rounding difference). [Reference audit](evaluation/finqa_reference_audit.json). This measures execution of supplied programs, not LLM accuracy.
-- Actual three-method experiment on one fixed-seed short-context public test example: direct LLM 0/1, RAG 0/1, tool agent 0/1. [Raw smoke result](evaluation/finqa_smoke_results.json). This small CPU smoke is not statistically meaningful. Full 1,147-question model comparison remains unrun; the complete runner can execute it on suitable local hardware.
+- **52 real SEC issuers, 7,450 dated financial observations** in the calendar-year market snapshot (FY2019–2025). [Market data](finsight/data/market_facts.csv) · [Provenance manifest](finsight/data/market_facts.manifest.json). The v0.2 five-company dataset remains unchanged for reproducibility.
+- **51 automated tests passed; 28/28 curated SEC regression cases passed.** Tests cover authorization, checkpoint recovery, approval and rejection, optimistic locking, parallel execution, financial identities, evidence tampering and benchmark aggregation.
+- **Five-year DCF / linked statements**: an illustrative Meta run yielded 80 verified claims and 11 passing accounting identity checks. A durable parallel Meta/Tesla investigation yielded 160 verified claims, after explicit approval and reopening the checkpoint database.
+- **FinQA retrieval, full public split:** 1,147 questions attempted; 1,134 had supporting annotations mapped to our row/passage representation. BM25 recall@8 **82.12%**, lexical hybrid recall@8 **79.36%**. [Full lexical ranking evaluation](evaluation/retrieval_full_lexical.json).
+- **Dense retrieval, fixed-seed 60-question pilot:** 58 matched annotations. BM25 recall@8 81.90%, character-vector hybrid 81.90%, MiniLM dense 87.50%, dense/BM25 fusion 84.05%. [Dense ablation](evaluation/retrieval_dense_pilot.json). Encoder is the public all-MiniLM-L6-v2 ONNX checkpoint, not a proprietary embedding API. These are evidence-retrieval scores, not answer accuracy.
+- **Answer accuracy:** Qwen2.5-0.5B Q4_0, three uniformly sampled public FinQA questions (seed 42, context cap 2,600 characters): direct 0/3, RAG 0/3, agent 0/3. [Measured raw pilot](evaluation/finqa_v3_pilot.json). This tiny sample is not evidence of comparative quality or a statistically meaningful accuracy estimate. Qwen2.5-7B Q4_0 CPU evaluation was started; [partial checkpoint](evaluation/finqa_qwen7b_progress.json) preserves only completed method observations. Full 1,147-question three-method LLM evaluation remains unrun on suitable acceleration hardware; no full accuracy or agent improvement is claimed.
+- Prior live 0.5B model investigation made five planner calls and executed four research tools with zero fallback, producing 24 verified numerical claims. [Trace](evaluation/live_agent_smoke.json). Reference program arithmetic audit: 1,146/1,147 expected answers, not model performance.
+
+The public demo in [docs/](docs/) is a static viewer of actual precomputed LangGraph runs; it is not a hosted LLM service.
 
 ## Quick start
 
@@ -17,7 +20,9 @@ Python 3.10+; tested Python 3.12. No paid APIs.
 
 ~~~bash
 python -m pip install -e '.[web,research]'
-python -m finsight.cli earnings GOOGL AMZN META --runtime langgraph
+python -m finsight.cli earnings GOOGL AMZN META --market --runtime langgraph
+python -m finsight.cli dcf META --market --year 2024 --as-of 2025-03-01 --forecast-years 5 --forecast-growth 8 --wacc 10 --terminal-growth 3
+python -m finsight.cli audit GOOGL --market --year 2023 --as-of 2026-01-01 --runtime langgraph
 python -m finsight.cli compare GOOGL AMZN META TSLA NFLX --expanded --runtime langgraph --year 2024 --as-of 2025-03-01
 python -m finsight.cli model TSLA --expanded --runtime langgraph --year 2024 --as-of 2025-03-01 --revenue-change -10 --expense-change 5 --capex-change 10
 python -m finsight.cli revisions GOOGL --year 2023 --as-of 2025-02-07
@@ -34,7 +39,7 @@ Open http://127.0.0.1:8000. Select analysis, companies, fiscal year, filing cuto
 
 ~~~bash
 docker build -t finsight .
-docker run --rm -p 127.0.0.1:8000:8000 finsight
+docker run --rm -p 127.0.0.1:8000:8000 -e FINSIGHT_API_KEY -v finsight-runs:/data finsight
 ~~~
 
 ### Local LLM planning (Ollama or GGUF)
@@ -54,6 +59,33 @@ python -m finsight.cli earnings META --gguf /path/to/model.gguf --runtime langgr
 ~~~
 
 The CPU test used [Qwen2.5-0.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) Q4_0 from the official Qwen repository. Model weights are not included (~429 MB). The bigger 7B Ollama model and optional semantic embedding endpoint were not measured here. For full evaluation use hardware with enough RAM/VRAM; CPU can be very slow.
+
+## Durable sessions and authenticated local deployment
+
+Set a strong secret key in your shell (do not commit it), then start:
+
+~~~bash
+export FINSIGHT_API_KEY=$(python -c "import secrets; print(secrets.token_urlsafe(32))")
+export FINSIGHT_FACTS=finsight/data/market_facts.csv
+export FINSIGHT_RUN_DB=reports/runs.db
+uvicorn finsight.api:app --host 127.0.0.1 --port 8000
+~~~
+
+The dashboard accepts the key in memory. Enable **Durable session & approval gates** for named-session history, persisted research, approval before scenarios and resumable checkpoints. API endpoints:
+
+- `POST /api/runs`: create a durable run; for model/scenario/DCF/forecast, return an approval gate before any tools when approval is enabled.
+- `POST /api/runs/{id}/resume`: approve, reject or resume with bounded `max_steps`.
+- `GET /api/runs/{id}`, `GET /api/sessions/{session}/runs`: inspect private durable history.
+- `GET /health`: public readiness endpoint.
+
+Pass `X-API-Key` for authenticated operations. The deployment forces a secret of at least 24 characters. This is a single-owner API-key mode, not enterprise multi-tenant IAM. The Docker Compose stack binds to loopback, persists SQLite and model weights, and requires no paid services:
+
+~~~bash
+docker compose up -d --build
+docker compose exec ollama ollama pull qwen2.5:7b
+~~~
+
+For Internet hosting, use TLS and reverse-proxy rate limits, per-user authentication, protected storage, resource limits, and an appropriately sized inference host. A persistent public backend has not been provisioned. For a no-cost static demo, enable GitHub Pages on the main branch's /docs directory. Build sample data with `python -m evaluation.demo`.
 
 ## Architecture
 
@@ -111,6 +143,25 @@ python -m finsight.cli research META --corpus meta.jsonl --runtime langgraph --q
 
 The parser was tested on real Meta filing HTML downloaded from SEC. It also supports cached HTML with explicit --html, --accession, --filed and --source fields. Provide accurate SEC User-Agent contact information, cache responses, and follow fair-access guidance.
 
+## Benchmark reproducibility
+
+Full FinQA inference is compute-intensive. Run it locally with an accelerated open-weight model:
+
+~~~bash
+python -m evaluation.finqa --download --audit-gold --output reports/finqa_reference.json
+python -m evaluation.retrieval --data datasets/finqa_test.json --output reports/retrieval.json
+python -m evaluation.finqa --data datasets/finqa_test.json --model qwen2.5:7b --output reports/full_finqa.json --resume
+~~~
+
+For distributed evaluation, use the same model, dataset, seed, context limit and shard count for each disjoint shard; the index ranges from 0 to count-1:
+
+~~~bash
+python -m evaluation.finqa --data datasets/finqa_test.json --model qwen2.5:7b --shard-count 20 --shard-index 0 --output reports/shard-0.json --resume
+python -m evaluation.aggregate reports/shard-*.json --output reports/combined.json
+~~~
+
+The manual GitHub Actions workflow can run a shard on an owner-configured self-hosted runner with Ollama; it does not auto-create resources or run a costly full evaluation. The aggregation script refuses incomplete/mixed shards. MiniLM retrieval: obtain `tokenizer.json` and `onnx/model.onnx` (locally named `model.onnx`) from [sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), install `.[embeddings]`, and pass `--minilm /local/model-dir` to CLI or retrieval evaluation.
+
 ## Evaluation
 
 ~~~bash
@@ -147,4 +198,4 @@ tests/           automated tests
 
 ## License and limitations
 
-MIT project code. SEC figures and citations, FinQA data and Qwen weights have their own terms. Cite original filings and FinQA Chen et al., EMNLP 2021. Historical research assistance only, no trading or individualized investment recommendation. Verification checks arithmetic and provenance rather than whether an original statement is true. Full LLM benchmarking, 7B Ollama inference, dense-embedding evaluation, broad noncalendar fiscal year normalization, official symbolic program scoring, authentication and production deployment remain separate validation tasks.
+MIT project code. SEC figures and citations, FinQA data and Qwen weights have their own terms. Cite original filings and FinQA Chen et al., EMNLP 2021. Historical research assistance only, no trading or individualized investment recommendation. Verification checks arithmetic and provenance rather than whether an original statement is true. Full LLM benchmarking, 7B GPU performance, noncalendar fiscal-year normalization, official symbolic program scoring and a persistent multi-tenant public deployment remain separate validation tasks. No market price or investment guidance is provided.

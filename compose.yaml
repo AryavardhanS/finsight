@@ -1,0 +1,21 @@
+services:
+  finsight:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      FINSIGHT_API_KEY: "${FINSIGHT_API_KEY:?Set a strong API key in your environment}"
+      FINSIGHT_OLLAMA_URL: http://ollama:11434
+    volumes:
+      - runs:/data
+    restart: unless-stopped
+    depends_on:
+      - ollama
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - models:/root/.ollama
+    restart: unless-stopped
+volumes:
+  runs:
+  models:
